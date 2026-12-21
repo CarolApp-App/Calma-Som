@@ -1,0 +1,60 @@
+<resources>
+    <string name="app_name">Calma Som</string>
+    <string name="app_subtitle">Apoio ao manejo do zumbido</string>
+
+    <!-- Navigation -->
+    <string name="nav_sound">Som</string>
+    <string name="nav_cbt">TCC</string>
+    <string name="nav_diary">Diário</string>
+    <string name="nav_guide">Guia</string>
+
+    <!-- Safety & Red Flags -->
+    <string name="red_flags_button_short">Sinais de alerta</string>
+    <string name="red_flags_title">Quando procurar um Otorrino com urgência</string>
+    <string name="red_flags_disclaimer">Este aplicativo é uma ferramenta educacional de terapia sonora e autorregulação baseada nas diretrizes AAO-HNS, NICE, Cochrane e OMS. Ele não substitui consulta, diagnóstico ou tratamento médico otorrinolaringológico, não promete cura definitiva e não recomenda suplementos ou medicamentos sem prescrição.</string>
+    <string name="red_flag_1_title">Perda auditiva súbita (até 72h)</string>
+    <string name="red_flag_1_desc">Sensação repentina de ouvido tampado ou queda brusca da audição em um ou ambos os ouvidos requer avaliação médica imediata.</string>
+    <string name="red_flag_2_title">Zumbido unilateral novo</string>
+    <string name="red_flag_2_desc">Zumbido persistente percebido apenas de um lado, especialmente se acompanhado de alteração auditiva.</string>
+    <string name="red_flag_3_title">Zumbido pulsátil</string>
+    <string name="red_flag_3_desc">Som que bate no mesmo ritmo dos batimentos cardíacos (semelhante a um pulso ou sopro).</string>
+    <string name="red_flag_4_title">Tontura ou vertigem associada</string>
+    <string name="red_flag_4_desc">Sensação de rotação, desequilíbrio intenso ou náusea junto com o zumbido.</string>
+    <string name="red_flag_5_title">Dor ou secreção no ouvido</string>
+    <string name="red_flag_5_desc">Otalgia aguda, febre, saída de líquido, pus ou sangue pelo canal auditivo.</string>
+    <string name="close_label">Entendi, fechar</string>
+    <string name="urgent_cta_note">Se você apresenta qualquer um desses sinais, procure atendimento otorrinolaringológico ou pronto-atendimento de saúde.</string>
+
+    <!-- Sound Generator -->
+    <string name="sound_title">Terapia Sonora</string>
+    <string name="sound_subtitle">Síntese acústica em tempo real · Sem arquivos externos</string>
+    <string name="mixing_point_badge" formatted="false">Ponto de Mistura recomendado (25%–55%)</string>
+    <string name="mixing_point_tip">Ajuste até o som externo suavizar o contraste do zumbido, sem cobrir totalmente a voz humana nem causar desconforto.</string>
+    <string name="safety_limiter_active">Trava acústica ativa · Limite suave de segurança</string>
+    <string name="safety_caution_zone">Volume elevado — prefira ficar no Ponto de Mistura para evitar fadiga auditiva.</string>
+    <string name="sound_profile_section">Perfil Espectral Clínico</string>
+    <string name="sound_controls_section">Ajuste de Timbre e Conforto</string>
+    <string name="sleep_timer_section">Timer de Sono (fade-out gradual nos últimos 30 s)</string>
+    <string name="presets_section">Meus Presets Favoritos</string>
+    <string name="modulation_label">Modulação suave (Notch / anti-fadiga)</string>
+    <string name="modulation_desc">Variação orgânica lenta para reduzir o cansaço auditivo em escuta prolongada.</string>
+    <string name="play_sound_desc">Reproduzir terapia sonora</string>
+    <string name="pause_sound_desc">Pausar terapia sonora</string>
+
+    <!-- CBT -->
+    <string name="cbt_title">TCC &amp; Habituação</string>
+    <string name="cbt_subtitle">Intervenção de maior evidência clínica (AAO-HNS / NICE)</string>
+
+    <!-- Diary -->
+    <string name="diary_title">Diário do Zumbido</string>
+    <string name="diary_subtitle">Registro rápido em menos de 20 segundos · Salvo apenas neste aparelho</string>
+    <string name="diary_save_button">Registrar dia</string>
+    <string name="diary_export_text">Exportar texto</string>
+    <string name="diary_export_pdf">Exportar PDF</string>
+    <string name="diary_empty_title">Nenhum registro ainda</string>
+    <string name="diary_empty_desc">Faça seu primeiro registro rápido acima para acompanhar sua evolução dos últimos 7 dias e levar dados objetivos ao seu otorrinolaringologista.</string>
+
+    <!-- Guide -->
+    <string name="guide_title">Guia Clínico</string>
+    <string name="guide_subtitle">Educação em saúde auditiva e proteção contra ruído</string>
+</resources>

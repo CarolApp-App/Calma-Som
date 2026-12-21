@@ -1,0 +1,6 @@
+{
+  "name": "Calma Som",
+  "description": "Apoio educacional ao manejo do zumbido (tinnitus) com terapia sonora em tempo real, exercícios de TCC/habituação, diário com exportação para otorrino e guia clínico.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
