@@ -1,0 +1,1 @@
+{"root":["./src/App.tsx","./src/main.tsx","./src/vite-env.d.ts","./src/audio/soundEngine.ts","./src/components/CbtTab.tsx","./src/components/DiaryTab.tsx","./src/components/GuideTab.tsx","./src/components/RedFlagsModal.tsx","./src/components/SoundTab.tsx","./src/data/clinicalContent.ts","./src/utils/exportReport.ts"],"version":"5.9.3"}

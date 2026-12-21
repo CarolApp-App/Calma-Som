@@ -1,0 +1,26 @@
+{
+  "name": "Calma Som — Manejo do Zumbido",
+  "short_name": "Calma Som",
+  "description": "Terapia sonora em tempo real, exercícios de TCC/habituação, diário e guia clínico baseado em diretrizes AAO-HNS, NICE, Cochrane e OMS.",
+  "lang": "pt-BR",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0A0F14",
+  "theme_color": "#0A0F14",
+  "categories": ["health", "medical", "lifestyle"],
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
