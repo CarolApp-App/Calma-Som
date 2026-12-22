@@ -1,36 +1,119 @@
 package com.example.model
 
+enum class SoundCategory {
+    CLINICAL,
+    NATURE
+}
+
 enum class NoiseProfile(
     val id: String,
     val label: String,
     val slopeLabel: String,
     val shortDesc: String,
-    val clinicalNote: String
+    val clinicalNote: String,
+    val category: SoundCategory
 ) {
     WHITE(
         id = "WHITE",
         label = "Branco",
         slopeLabel = "0 dB/oit",
         shortDesc = "Energia uniforme",
-        clinicalNote = "Distribui energia igual em todas as frequências. Útil para mascaramento leve de sons agudos."
+        clinicalNote = "Distribui energia igual em todas as frequências. Útil para mascaramento leve de sons agudos.",
+        category = SoundCategory.CLINICAL
     ),
     PINK(
         id = "PINK",
         label = "Rosa",
         slopeLabel = "-3 dB/oit",
         shortDesc = "Suave e natural",
-        clinicalNote = "Atenua agudos de forma equilibrada (como chuva suave). Geralmente o mais confortável para uso diário."
+        clinicalNote = "Atenua agudos de forma equilibrada (como chuva suave). Geralmente o mais confortável para uso diário.",
+        category = SoundCategory.CLINICAL
     ),
     BROWN(
         id = "BROWN",
         label = "Marrom",
         slopeLabel = "-6 dB/oit",
         shortDesc = "Grave profundo",
-        clinicalNote = "Ênfase em graves relaxantes (como mar distante). Muito indicado para desacelerar e dormir."
+        clinicalNote = "Ênfase em graves relaxantes (como mar distante). Muito indicado para desacelerar e dormir.",
+        category = SoundCategory.CLINICAL
+    ),
+    RAIN(
+        id = "RAIN",
+        label = "Chuva",
+        slopeLabel = "Natureza",
+        shortDesc = "Gotas suaves",
+        clinicalNote = "Chuva contínua com micro-gotas orgânicas suaves. Excelente para reduzir o contraste do silêncio à noite.",
+        category = SoundCategory.NATURE
+    ),
+    WATERFALL(
+        id = "WATERFALL",
+        label = "Cachoeira",
+        slopeLabel = "Natureza",
+        shortDesc = "Queda d’água",
+        clinicalNote = "Fluxo denso e constante de água com modulação grave suave. Ajuda a suavizar zumbidos agudos ou variados.",
+        category = SoundCategory.NATURE
+    ),
+    WIND(
+        id = "WIND",
+        label = "Vento",
+        slopeLabel = "Natureza",
+        shortDesc = "Rajadas leves",
+        clinicalNote = "Vento atravessando a mata em ondas lentas e arejadas. Ideal para relaxamento e desfocalização.",
+        category = SoundCategory.NATURE
+    ),
+    JUNGLE(
+        id = "JUNGLE",
+        label = "Selva",
+        slopeLabel = "Natureza",
+        shortDesc = "Mata e grilos",
+        clinicalNote = "Ambiência de selva com folhagens leves, grilos distantes e sons suaves da natureza tropical.",
+        category = SoundCategory.NATURE
+    ),
+    MOUNTAIN(
+        id = "MOUNTAIN",
+        label = "Montanha",
+        slopeLabel = "Natureza",
+        shortDesc = "Brisa alpina",
+        clinicalNote = "Ar de altitude sereno com sopro amplo e grave distante. Promove sensação de espaço aberto e calma.",
+        category = SoundCategory.NATURE
+    ),
+    ANIMALS(
+        id = "ANIMALS",
+        label = "Animais",
+        slopeLabel = "Natureza",
+        shortDesc = "Pássaros e campo",
+        clinicalNote = "Brisa suave no campo com cantos discretos e distantes de pássaros e insetos, sem sobressaltos.",
+        category = SoundCategory.NATURE
+    ),
+    OCEAN(
+        id = "OCEAN",
+        label = "Oceano",
+        slopeLabel = "Natureza",
+        shortDesc = "Ondas lentas",
+        clinicalNote = "Ondas rítmicas de mar em ciclos lentos (~11 segundos). Convida a respiração a desacelerar.",
+        category = SoundCategory.NATURE
+    ),
+    STREAM(
+        id = "STREAM",
+        label = "Riacho",
+        slopeLabel = "Natureza",
+        shortDesc = "Água corrente",
+        clinicalNote = "Córrego leve borbulhando sobre pedras. Textura natural refrescante para foco e leitura.",
+        category = SoundCategory.NATURE
+    ),
+    FIREPLACE(
+        id = "FIREPLACE",
+        label = "Lareira",
+        slopeLabel = "Natureza",
+        shortDesc = "Calor e estalos",
+        clinicalNote = "Grave aconchegante com estalos raros e bem suaves de lenha queimando. Confortável para relaxar à noite.",
+        category = SoundCategory.NATURE
     );
 
     companion object {
         fun fromId(id: String): NoiseProfile = entries.firstOrNull { it.id == id } ?: PINK
+        val clinicalProfiles: List<NoiseProfile> get() = entries.filter { it.category == SoundCategory.CLINICAL }
+        val natureProfiles: List<NoiseProfile> get() = entries.filter { it.category == SoundCategory.NATURE }
     }
 }
 

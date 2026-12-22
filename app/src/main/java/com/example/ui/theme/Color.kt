@@ -35,4 +35,15 @@ val WhiteNoiseColor = Color(0xFFC6D9E8)
 val PinkNoiseColor = Color(0xFFE29EB5)
 val BrownNoiseColor = Color(0xFFD1A47B)
 
+// Calm Nature Soundscape Accents
+val RainColor = Color(0xFF7CB9E8)
+val WaterfallColor = Color(0xFF66D1C1)
+val WindColor = Color(0xFFA8C6D6)
+val JungleColor = Color(0xFF76C493)
+val MountainColor = Color(0xFF9AB3E8)
+val AnimalsColor = Color(0xFFBBD47E)
+val OceanColor = Color(0xFF5FB8D4)
+val StreamColor = Color(0xFF80D4D8)
+val FireplaceColor = Color(0xFFE8A26B)
+
 val SafeZoneGreen = Color(0xFF63D0A1)

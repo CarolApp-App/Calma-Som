@@ -1,4 +1,18 @@
-export type NoiseProfileId = 'WHITE' | 'PINK' | 'BROWN';
+export type NoiseProfileId =
+  | 'WHITE'
+  | 'PINK'
+  | 'BROWN'
+  | 'RAIN'
+  | 'WATERFALL'
+  | 'WIND'
+  | 'JUNGLE'
+  | 'MOUNTAIN'
+  | 'ANIMALS'
+  | 'OCEAN'
+  | 'STREAM'
+  | 'FIREPLACE';
+
+export type SoundCategory = 'clinical' | 'nature';
 
 export interface NoiseProfile {
   id: NoiseProfileId;
@@ -7,6 +21,7 @@ export interface NoiseProfile {
   shortDesc: string;
   clinicalNote: string;
   accentHex: string;
+  category: SoundCategory;
 }
 
 export interface SoundPreset {
@@ -61,7 +76,8 @@ export const NOISE_PROFILES: NoiseProfile[] = [
     slopeLabel: '0 dB/oit',
     shortDesc: 'Energia uniforme',
     clinicalNote: 'Distribui energia igual em todas as frequências. Útil para mascaramento leve de sons agudos.',
-    accentHex: '#C6D9E8'
+    accentHex: '#C6D9E8',
+    category: 'clinical'
   },
   {
     id: 'PINK',
@@ -69,7 +85,8 @@ export const NOISE_PROFILES: NoiseProfile[] = [
     slopeLabel: '-3 dB/oit',
     shortDesc: 'Suave e natural',
     clinicalNote: 'Atenua agudos de forma equilibrada (como chuva suave). Geralmente o mais confortável para uso diário.',
-    accentHex: '#E29EB5'
+    accentHex: '#E29EB5',
+    category: 'clinical'
   },
   {
     id: 'BROWN',
@@ -77,7 +94,89 @@ export const NOISE_PROFILES: NoiseProfile[] = [
     slopeLabel: '-6 dB/oit',
     shortDesc: 'Grave profundo',
     clinicalNote: 'Ênfase em graves relaxantes (como mar distante). Muito indicado para desacelerar e dormir.',
-    accentHex: '#D1A47B'
+    accentHex: '#D1A47B',
+    category: 'clinical'
+  },
+  {
+    id: 'RAIN',
+    label: 'Chuva',
+    slopeLabel: 'Natureza',
+    shortDesc: 'Gotas suaves',
+    clinicalNote: 'Chuva contínua com micro-gotas orgânicas suaves. Excelente para reduzir o contraste do silêncio à noite.',
+    accentHex: '#7CB9E8',
+    category: 'nature'
+  },
+  {
+    id: 'WATERFALL',
+    label: 'Cachoeira',
+    slopeLabel: 'Natureza',
+    shortDesc: 'Queda d’água',
+    clinicalNote: 'Fluxo denso e constante de água com modulação grave suave. Ajuda a suavizar zumbidos agudos ou variados.',
+    accentHex: '#66D1C1',
+    category: 'nature'
+  },
+  {
+    id: 'WIND',
+    label: 'Vento',
+    slopeLabel: 'Natureza',
+    shortDesc: 'Rajadas leves',
+    clinicalNote: 'Vento atravessando a mata em ondas lentas e arejadas. Ideal para relaxamento e desfocalização.',
+    accentHex: '#A8C6D6',
+    category: 'nature'
+  },
+  {
+    id: 'JUNGLE',
+    label: 'Selva',
+    slopeLabel: 'Natureza',
+    shortDesc: 'Mata e grilos',
+    clinicalNote: 'Ambiência de selva com folhagens leves, grilos distantes e sons suaves da natureza tropical.',
+    accentHex: '#76C493',
+    category: 'nature'
+  },
+  {
+    id: 'MOUNTAIN',
+    label: 'Montanha',
+    slopeLabel: 'Natureza',
+    shortDesc: 'Brisa alpina',
+    clinicalNote: 'Ar de altitude sereno com sopro amplo e grave distante. Promove sensação de espaço aberto e calma.',
+    accentHex: '#9AB3E8',
+    category: 'nature'
+  },
+  {
+    id: 'ANIMALS',
+    label: 'Animais',
+    slopeLabel: 'Natureza',
+    shortDesc: 'Pássaros e campo',
+    clinicalNote: 'Brisa suave no campo com cantos discretos e distantes de pássaros e insetos, sem sobressaltos.',
+    accentHex: '#BBD47E',
+    category: 'nature'
+  },
+  {
+    id: 'OCEAN',
+    label: 'Oceano',
+    slopeLabel: 'Natureza',
+    shortDesc: 'Ondas lentas',
+    clinicalNote: 'Ondas rítmicas de mar em ciclos lentos (~11 segundos). Convida a respiração a desacelerar.',
+    accentHex: '#5FB8D4',
+    category: 'nature'
+  },
+  {
+    id: 'STREAM',
+    label: 'Riacho',
+    slopeLabel: 'Natureza',
+    shortDesc: 'Água corrente',
+    clinicalNote: 'Córrego leve borbulhando sobre pedras. Textura natural refrescante para foco e leitura.',
+    accentHex: '#80D4D8',
+    category: 'nature'
+  },
+  {
+    id: 'FIREPLACE',
+    label: 'Lareira',
+    slopeLabel: 'Natureza',
+    shortDesc: 'Calor e estalos',
+    clinicalNote: 'Grave aconchegante com estalos raros e bem suaves de lenha queimando. Confortável para relaxar à noite.',
+    accentHex: '#E8A26B',
+    category: 'nature'
   }
 ];
 

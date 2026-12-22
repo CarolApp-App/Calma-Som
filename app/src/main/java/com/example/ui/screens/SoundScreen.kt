@@ -33,11 +33,20 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Air
 import androidx.compose.material.icons.outlined.BookmarkAdd
+import androidx.compose.material.icons.outlined.Forest
 import androidx.compose.material.icons.outlined.GraphicEq
+import androidx.compose.material.icons.outlined.Landscape
+import androidx.compose.material.icons.outlined.LocalFireDepartment
+import androidx.compose.material.icons.outlined.Pets
 import androidx.compose.material.icons.outlined.Shield
+import androidx.compose.material.icons.outlined.Spa
 import androidx.compose.material.icons.outlined.Timer
 import androidx.compose.material.icons.outlined.Tune
+import androidx.compose.material.icons.outlined.Water
+import androidx.compose.material.icons.outlined.WaterDrop
+import androidx.compose.material.icons.outlined.Waves
 import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Save
@@ -75,6 +84,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
@@ -87,10 +97,20 @@ import com.example.audio.AudioEngineState
 import com.example.data.SoundPresetEntity
 import com.example.model.NoiseProfile
 import com.example.model.SleepTimerOption
+import com.example.model.SoundCategory
+import com.example.ui.theme.AnimalsColor
 import com.example.ui.theme.BrownNoiseColor
+import com.example.ui.theme.FireplaceColor
+import com.example.ui.theme.JungleColor
+import com.example.ui.theme.MountainColor
+import com.example.ui.theme.OceanColor
 import com.example.ui.theme.PinkNoiseColor
+import com.example.ui.theme.RainColor
 import com.example.ui.theme.SafeZoneGreen
+import com.example.ui.theme.StreamColor
+import com.example.ui.theme.WaterfallColor
 import com.example.ui.theme.WhiteNoiseColor
+import com.example.ui.theme.WindColor
 import java.util.Locale
 import kotlin.math.PI
 import kotlin.math.sin
@@ -115,11 +135,7 @@ fun SoundScreen(
     var draftPresetName by remember { mutableStateOf("") }
 
     val profileAccent by animateColorAsState(
-        targetValue = when (state.profile) {
-            NoiseProfile.WHITE -> WhiteNoiseColor
-            NoiseProfile.PINK -> PinkNoiseColor
-            NoiseProfile.BROWN -> BrownNoiseColor
-        },
+        targetValue = profileColor(state.profile),
         animationSpec = spring(),
         label = "profile_accent"
     )
@@ -187,7 +203,11 @@ fun SoundScreen(
                             color = MaterialTheme.colorScheme.onBackground
                         )
                         Text(
-                            text = "Ruído ${state.profile.label} · ${state.profile.slopeLabel}",
+                            text = if (state.profile.category == SoundCategory.CLINICAL) {
+                                "Ruído ${state.profile.label} · ${state.profile.slopeLabel}"
+                            } else {
+                                "${state.profile.label} · Ambiente natural"
+                            },
                             style = MaterialTheme.typography.bodySmall,
                             color = profileAccent
                         )
@@ -279,13 +299,9 @@ fun SoundScreen(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
-                NoiseProfile.entries.forEach { profile ->
+                NoiseProfile.clinicalProfiles.forEach { profile ->
                     val selected = profile == state.profile
-                    val color = when (profile) {
-                        NoiseProfile.WHITE -> WhiteNoiseColor
-                        NoiseProfile.PINK -> PinkNoiseColor
-                        NoiseProfile.BROWN -> BrownNoiseColor
-                    }
+                    val color = profileColor(profile)
                     Surface(
                         onClick = { onSelectProfile(profile) },
                         shape = RoundedCornerShape(18.dp),
@@ -328,6 +344,62 @@ fun SoundScreen(
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis
                             )
+                        }
+                    }
+                }
+            }
+        }
+
+        // Nature Soundscapes (3x3 calm grid)
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            SectionTitle(icon = Icons.Outlined.Spa, title = "Ambientes Naturais")
+            NoiseProfile.natureProfiles.chunked(3).forEach { rowItems ->
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    rowItems.forEach { profile ->
+                        val selected = profile == state.profile
+                        val color = profileColor(profile)
+                        Surface(
+                            onClick = { onSelectProfile(profile) },
+                            shape = RoundedCornerShape(18.dp),
+                            color = if (selected) color.copy(alpha = 0.16f)
+                            else MaterialTheme.colorScheme.surfaceContainer,
+                            border = BorderStroke(
+                                width = if (selected) 1.5.dp else 1.dp,
+                                color = if (selected) color else MaterialTheme.colorScheme.outlineVariant
+                            ),
+                            modifier = Modifier
+                                .weight(1f)
+                                .testTag("profile_${profile.id.lowercase()}")
+                        ) {
+                            Column(
+                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 12.dp),
+                                horizontalAlignment = Alignment.CenterHorizontally
+                            ) {
+                                Icon(
+                                    imageVector = profileIcon(profile),
+                                    contentDescription = profile.label,
+                                    tint = if (selected) color else MaterialTheme.colorScheme.onSurfaceVariant,
+                                    modifier = Modifier.size(22.dp)
+                                )
+                                Spacer(modifier = Modifier.height(6.dp))
+                                Text(
+                                    text = profile.label,
+                                    style = MaterialTheme.typography.titleSmall,
+                                    color = if (selected) color else MaterialTheme.colorScheme.onSurface,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                                Text(
+                                    text = profile.shortDesc,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                            }
                         }
                     }
                 }
@@ -789,6 +861,34 @@ private fun formatSeconds(total: Int): String {
     val m = safe / 60
     val s = safe % 60
     return String.format(Locale.getDefault(), "%02d:%02d", m, s)
+}
+
+private fun profileColor(profile: NoiseProfile): Color = when (profile) {
+    NoiseProfile.WHITE -> WhiteNoiseColor
+    NoiseProfile.PINK -> PinkNoiseColor
+    NoiseProfile.BROWN -> BrownNoiseColor
+    NoiseProfile.RAIN -> RainColor
+    NoiseProfile.WATERFALL -> WaterfallColor
+    NoiseProfile.WIND -> WindColor
+    NoiseProfile.JUNGLE -> JungleColor
+    NoiseProfile.MOUNTAIN -> MountainColor
+    NoiseProfile.ANIMALS -> AnimalsColor
+    NoiseProfile.OCEAN -> OceanColor
+    NoiseProfile.STREAM -> StreamColor
+    NoiseProfile.FIREPLACE -> FireplaceColor
+}
+
+private fun profileIcon(profile: NoiseProfile): ImageVector = when (profile) {
+    NoiseProfile.WHITE, NoiseProfile.PINK, NoiseProfile.BROWN -> Icons.Outlined.GraphicEq
+    NoiseProfile.RAIN -> Icons.Outlined.WaterDrop
+    NoiseProfile.WATERFALL -> Icons.Outlined.Water
+    NoiseProfile.WIND -> Icons.Outlined.Air
+    NoiseProfile.JUNGLE -> Icons.Outlined.Forest
+    NoiseProfile.MOUNTAIN -> Icons.Outlined.Landscape
+    NoiseProfile.ANIMALS -> Icons.Outlined.Pets
+    NoiseProfile.OCEAN -> Icons.Outlined.Waves
+    NoiseProfile.STREAM -> Icons.Outlined.Spa
+    NoiseProfile.FIREPLACE -> Icons.Outlined.LocalFireDepartment
 }
 
 private fun defaultPlaceholderPresets(): List<SoundPresetEntity> = listOf(

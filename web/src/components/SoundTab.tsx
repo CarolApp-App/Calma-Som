@@ -1,5 +1,24 @@
 import { useState } from 'react';
-import { Bookmark, Pause, Play, Save, Shield, ShieldCheck, SlidersHorizontal, Timer, Volume2, Waves } from 'lucide-react';
+import {
+  Bird,
+  Bookmark,
+  CloudRain,
+  Droplets,
+  Flame,
+  Mountain,
+  Pause,
+  Play,
+  Save,
+  Shield,
+  ShieldCheck,
+  SlidersHorizontal,
+  Sparkles,
+  Timer,
+  Trees,
+  Volume2,
+  Waves,
+  Wind
+} from 'lucide-react';
 import {
   NOISE_PROFILES,
   NoiseProfileId,
@@ -83,7 +102,9 @@ export function SoundTab({
             <div>
               <h2 className="font-display text-xl font-semibold text-[#EDF4F6]">Terapia Sonora</h2>
               <p className="text-xs font-medium" style={{ color: activeProfile.accentHex }}>
-                Ruído {activeProfile.label} · {activeProfile.slopeLabel}
+                {activeProfile.category === 'clinical'
+                  ? `Ruído ${activeProfile.label} · ${activeProfile.slopeLabel}`
+                  : `${activeProfile.label} · Ambiente natural`}
               </p>
             </div>
             <div className="flex items-center gap-1.5 rounded-full border border-night-subtle bg-night-base/75 px-3 py-1.5 text-[11px] font-mono text-safezone">
@@ -145,7 +166,7 @@ export function SoundTab({
           <span>Perfil Espectral Clínico</span>
         </div>
         <div className="grid grid-cols-3 gap-2.5">
-          {NOISE_PROFILES.map((p) => {
+          {NOISE_PROFILES.filter((p) => p.category === 'clinical').map((p) => {
             const selected = p.id === profileId;
             return (
               <button
@@ -170,6 +191,43 @@ export function SoundTab({
                 </span>
                 <span className="font-mono text-[11px] text-[#9EB0BE]">{p.slopeLabel}</span>
                 <span className="mt-0.5 text-[11px] text-[#9EB0BE] leading-tight">{p.shortDesc}</span>
+              </button>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Nature Soundscapes 3x3 Grid */}
+      <section className="space-y-2.5">
+        <div className="flex items-center gap-2 text-sm font-display font-semibold text-[#EDF4F6]">
+          <Trees className="h-4 w-4 text-tealcalm" />
+          <span>Ambientes Naturais</span>
+        </div>
+        <div className="grid grid-cols-3 gap-2.5">
+          {NOISE_PROFILES.filter((p) => p.category === 'nature').map((p) => {
+            const selected = p.id === profileId;
+            const Icon = getNatureIcon(p.id);
+            return (
+              <button
+                key={p.id}
+                type="button"
+                onClick={() => onSelectProfile(p.id)}
+                className="flex flex-col items-center justify-center rounded-2xl border p-3 text-center transition min-h-[90px]"
+                style={{
+                  backgroundColor: selected ? `${p.accentHex}22` : '#182330',
+                  borderColor: selected ? p.accentHex : '#1C2936'
+                }}
+              >
+                <Icon className="h-5 w-5" style={{ color: selected ? p.accentHex : '#9EB0BE' }} />
+                <span
+                  className="mt-1.5 font-display text-xs font-semibold"
+                  style={{ color: selected ? p.accentHex : '#EDF4F6' }}
+                >
+                  {p.label}
+                </span>
+                <span className="mt-0.5 text-[10px] text-[#9EB0BE] leading-tight truncate max-w-full">
+                  {p.shortDesc}
+                </span>
               </button>
             );
           })}
@@ -395,4 +453,29 @@ export function SoundTab({
       )}
     </div>
   );
+}
+
+function getNatureIcon(id: NoiseProfileId) {
+  switch (id) {
+    case 'RAIN':
+      return CloudRain;
+    case 'WATERFALL':
+      return Droplets;
+    case 'WIND':
+      return Wind;
+    case 'JUNGLE':
+      return Trees;
+    case 'MOUNTAIN':
+      return Mountain;
+    case 'ANIMALS':
+      return Bird;
+    case 'OCEAN':
+      return Waves;
+    case 'STREAM':
+      return Sparkles;
+    case 'FIREPLACE':
+      return Flame;
+    default:
+      return Waves;
+  }
 }
